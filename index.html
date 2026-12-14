@@ -144,8 +144,8 @@ body.flying #tabs,body.flying #panel,body.flying #info,body.flying #ctl,body.fly
 #tfill{position:absolute;left:0;right:0;bottom:0;background:var(--acc);height:0}
 #tpct{font-weight:900;font-size:13px}
 #hkeys{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);margin:0;padding:8px 14px;font-weight:800;font-size:13px;color:var(--mute);white-space:nowrap}
-#toast{position:fixed;left:50%;top:86px;transform:translate(-50%,-140%);padding:10px 16px;font-weight:800;z-index:25;transition:transform .45s;max-width:calc(100% - 32px)}
-#toast.on{transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;top:86px;transform:translate(-50%,-10px);opacity:0;visibility:hidden;pointer-events:none;padding:10px 16px;font-weight:800;z-index:25;transition:transform .35s,opacity .35s,visibility 0s .35s;width:max-content;max-width:min(560px,calc(100% - 32px));text-align:center}
+#toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto;transition:transform .35s,opacity .35s}
 #iA{margin-top:10px;margin-left:6px;min-height:40px;border:0;background:var(--acc);color:#fff;border-radius:11px;padding:0 14px;font-weight:900}
 #iA[hidden]{display:none}
 .sws{display:flex;gap:6px;flex-wrap:wrap}
@@ -1600,9 +1600,9 @@ function startProtest(){if(S.tm<1)return;const n=ri(5,8),bk=termBack(),cx=clamp(
  for(let i=0;i<n;i++){const sp=P3(-28.5+rnd(-.8,.8),50.4+rnd(0,.6));const w=new Walker(sp,{arms:true,handC:pick(SKIN),umb:false,bag:false,cloth:pick(['#1f7a3a','#6a8f3a','#12a19a','#ffc02e','#8b5a3c'])});const sign=pick(SIGNS);placard(w,sign);
   w.who={kind:'protest',sign,why:pick(PROT_WHY)};w.act='Marching to the terminal';w.life=rnd(110,150)*(RT.c.eco>=3.6?.5:1);const at=P3(cx+(i-(n-1)/2)*1.1+rnd(-.2,.2),bk+3+rnd(-.4,.4));
   w.go(landPath(sp,at),()=>{w.yaw=-PI/2;w.act='Chanting “'+pick(['What do we want? Greener flights!','Hey hey, ho ho!','Plant a tree, set us free!'])+'”';w.idle=dt=>{w.life-=dt;w.wave=Math.sin(clock.elapsedTime*3+w.ph)>.2;if(w.life<=0)protLeave(w,'Heading home on the bus')}},rnd(.5,.6));L.push(w)}
- sfx('chime');toastGo(RT.c.eco>=3.6?'Climate protesters have gathered outside the terminal, though they seem impressed by your green efforts.':'Climate protesters have gathered outside the terminal.','Take a look',()=>watchE(L[0]));return L}
+ return L}
 function protLeave(w,msg){w.idle=null;w.wave=false;w.act=msg;w.go(landPath(w.pos.clone(),P3(-28.5+rnd(-.8,.8),50.6)),()=>w.kill())}
-function teaForProtest(){const L=walkers.filter(w=>!w.dead&&w.who.kind==='protest');if(!L.length)return;for(const w of L){w.act='Sipping tea and chatting';w.idle=null;w.wave=false;w.wt=rnd(6,10);puff(w.pos.clone().add(new V(0,.9,0)),'#ffffff',.3,new V(0,.5,0));w.idle=dt=>{w.wt-=dt;if(w.wt<=0)protLeave(w,'Leaving happy after a cup of tea')}}S.teas=(S.teas||0)+1;sfx('chime');toastGo('You brought the protesters a pot of tea. They say thank you, and promise to come back with cake.');save()}
+function teaForProtest(){const L=walkers.filter(w=>!w.dead&&w.who.kind==='protest');if(!L.length)return;for(const w of L){w.act='Sipping tea and chatting';w.idle=null;w.wave=false;w.wt=rnd(6,10);puff(w.pos.clone().add(new V(0,.9,0)),'#ffffff',.3,new V(0,.5,0));w.idle=dt=>{w.wt-=dt;if(w.wt<=0)protLeave(w,'Leaving happy after a cup of tea')}}S.teas=(S.teas||0)+1;sfx('chime');save()}
 const ODD=[
  {what:'Walking a duck on a lead',note:'The duck is called Gerald. Gerald is also flying today.',doing:'Taking Gerald for a stroll',fx:'duck'},
  {what:'Dancing to music only they can hear',note:'Has been dancing since the bus stop',doing:'Busting out some moves',fx:'spin'},
