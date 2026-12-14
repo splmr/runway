@@ -179,11 +179,15 @@ body.ttl #dbar{display:none!important}body.deco #hint{display:none}#dtxt.bad{col
 @media(max-width:700px){
  #top{padding:10px 14px;max-width:calc(100% - 32px)}
  #ctl{top:auto;bottom:76px;right:16px;padding:4px}
- #ctl button{min-width:40px;height:40px;padding:0 8px}
+ #ctl{gap:2px;flex-wrap:nowrap}
+ #ctl button{min-width:38px;height:40px;padding:0 4px}
  #tabs{width:calc(100% - 32px);justify-content:space-between}
  #tabs button{flex:1;padding:0 6px}
  #panel{bottom:76px;max-height:60vh}
  #info{bottom:auto;top:112px}
+ body.sel #top{display:none}
+ body.sel #info{top:16px;padding:10px 12px;max-height:40vh;overflow:auto}
+ body.sel #info dt:nth-of-type(n+3),body.sel #info dd:nth-of-type(n+3){display:none}
  #hint{display:none}
  body.pan #ctl{display:none}
 }
@@ -1122,7 +1126,7 @@ function pickBuilding(x,y){const rc=cv.getBoundingClientRect();const m=new THREE
  const dy=ray.ray.direction.y;if(dy<-1e-4){const t=-ray.ray.origin.y/dy;if(t<bd){const p=ray.ray.at(t,new V());const rw=RUNWAYS[S.rw];if(Math.abs(p.z)<rw.w/2+1.5&&p.x>RS-2&&p.x<RS+rw.L+2)best='rw'}}
  return best}
 function setF(on){const b=$('iF');b.setAttribute('aria-pressed',String(on));b.textContent=on?'Following':'Follow'}
-function select(e){sel=e;$('info').hidden=!e;ring.visible=!!e;routeL.visible=!!e;if(!e){if(follow_&&!watch){} setF(!!(e&&follow_===e));return}selT=0;fillInfo();setF(follow_===e)}
+function select(e){sel=e;$('info').hidden=!e;document.body.classList.toggle('sel',!!e);ring.visible=!!e;routeL.visible=!!e;if(!e){if(follow_&&!watch){} setF(!!(e&&follow_===e));return}selT=0;fillInfo();setF(follow_===e)}
 function fillInfo(){const e=sel;if(!e)return;let t,s,rows;
  const ia=$('iA'),prot=e.who&&e.who.kind==='protest';ia.hidden=!(e.mine||e.isAnimal||prot);if(e.mine)ia.textContent='Take it for a spin';if(e.isAnimal)ia.textContent='Give '+e.name+' a pat';if(prot)ia.textContent='Bring them some tea';$('iR').hidden=!e.nkey;
  if(e.mine){t=nm_('mine',e.d.name)+' · Your plane';s=e.status();rows=e.rows()}
